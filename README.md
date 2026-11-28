@@ -1,10 +1,47 @@
 # Ritmora (Listen Me)
 
+<p align="center">
+  <img src="assets/readme/banner.webp" alt="Ritmora · Musica, radio e community" width="1180">
+</p>
+
+<p align="center">
+  <a href="https://github.com/SirConcilio/listen-me/releases/tag/v0.2.2"><strong>Scarica la patch v0.2.2</strong></a>
+  · <a href="CHANGELOG.md"><strong>Cronologia</strong></a>
+  · <a href="https://github.com/SirConcilio/listen-me/issues/1"><strong>Checklist</strong></a>
+</p>
+
+## Stato del progetto
+
+| Area | Stato attuale |
+| --- | --- |
+| Patch v0.2.2 | **Disponibile** su GitHub · richiede un’installazione v0.2.1 |
+| Player e coda | **Verificati in locale** dal proprietario |
+| Collaudo | **Da completare** su smartphone e per ruoli, inviti e privacy |
+
+```mermaid
+flowchart TD
+    accTitle: Stato e prossime tappe di Ritmora
+    accDescr: Patch v0.2.2 disponibile. Player e coda verificati in locale. Smartphone e permessi da collaudare. Demo scolastica da preparare.
+    A["Patch v0.2.2 disponibile"]
+    B["Player e coda verificati in locale"]
+    C["Smartphone e permessi da collaudare"]
+    D["Demo scolastica da preparare"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+
+    style A fill:#dcfce7,stroke:#15803d,color:#14532d
+    style B fill:#dcfce7,stroke:#15803d,color:#14532d
+    style C fill:#fef3c7,stroke:#b45309,color:#78350f
+    style D fill:#e0e7ff,stroke:#4f46e5,color:#312e81
+```
+
 Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB con XAMPP e phpMyAdmin. Il repository conserva il nome listen-me.
 
 ## Versione corrente: v0.2.2 — Social, Compact Player & Quick Search
 
-Aggiornamento del 28 novembre 2026. L'utente ha confermato il funzionamento del player persistente e della coda in v0.2, ha riferito esito positivo delle correzioni v0.2.1 e ha approvato la v0.2.2. Il collaudo su smartphone è rimandato. La release e l'asset v0.2.2 saranno pubblicati manualmente dal proprietario.
+Aggiornamento del 28 novembre 2026. L'utente ha confermato il funzionamento del player persistente e della coda in v0.2, ha riferito esito positivo delle correzioni v0.2.1 e ha approvato la v0.2.2. Il collaudo su smartphone è rimandato. La [release v0.2.2](https://github.com/SirConcilio/listen-me/releases/tag/v0.2.2) è pubblicata con il pacchetto `Ritmora_v0.2.2_patch.zip`.
 
 ### Funzionalità
 
@@ -41,7 +78,7 @@ I controlli sintattici PHP/JavaScript e di integrità degli ZIP sono riportati n
 
 ## v0.1.6 – Music & Radio Update
 
-Stato al 28 novembre 2026: l'utente ha confermato il funzionamento della ricerca YouTube e l'installazione dell'aggiornamento HLS. Il pacchetto v0.1.6 è una patch per l'installazione esistente, non una nuova installazione autonoma. La pubblicazione dell'asset nella release GitHub non è stata verificata.
+Stato al 28 novembre 2026: l'utente ha confermato il funzionamento della ricerca YouTube e l'installazione dell'aggiornamento HLS. Il pacchetto v0.1.6 è una patch per l'installazione esistente, non una nuova installazione autonoma. Il pacchetto `Ritmora_v0.1.6_HLS_patch.zip` è disponibile nella [release v0.1.6](https://github.com/SirConcilio/listen-me/releases/tag/v0.1.6).
 
 - Ricerca di brani reali tramite YouTube Data API v3 e player ufficiale incorporato.
 - Selezione di 14 radio italiane e internazionali prevista dall'aggiornamento, tra cui Radio DEEJAY, Radio 105, RTL 102.5, RDS e stazioni pop, K-Pop e J-Pop.
