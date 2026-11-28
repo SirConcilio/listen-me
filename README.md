@@ -1,8 +1,45 @@
 # Ritmora (Listen Me)
 
-Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB con XAMPP e phpMyAdmin. Il nome Ritmora è provvisorio; il repository conserva il nome listen-me.
+Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB con XAMPP e phpMyAdmin. Il repository conserva il nome listen-me.
 
-## Versione corrente: v0.1.6 – Music & Radio Update
+## Versione corrente: v0.2.2 — Social, Compact Player & Quick Search
+
+Aggiornamento del 28 novembre 2026. L'utente ha confermato il funzionamento del player persistente e della coda in v0.2, ha riferito esito positivo delle correzioni v0.2.1 e ha approvato la v0.2.2. Il collaudo su smartphone è rimandato. La release e l'asset v0.2.2 saranno pubblicati manualmente dal proprietario.
+
+### Funzionalità
+
+- Player persistente durante la navigazione interna, coda e riproduzione playlist; video YouTube visibile, player compatto ed espandibile e barra audio/radio ridotta.
+- Ricerca unificata fra libreria interna e YouTube Data API v3; salvataggio con un clic o automatico all'aggiunta a preferiti e playlist, recupero dei metadati disponibili e controllo dei duplicati per video.
+- Preferenze per artisti, album e generi, catalogo esteso, community della classe, playlist, gruppi, note, valutazioni e classifiche separate.
+- Ruoli studente e professore con controlli lato server. Professore in sola lettura per contenuti condivisi e statistiche aggregate; invito monouso associato all'email, valido 24 ore, generato localmente tramite `CREA_INVITO_PROFESSORE.bat`. La verifica dell'identità del destinatario resta a carico del referente.
+- Radio italiane e internazionali con HLS.js, inclusa Radio DEEJAY; integrazione YouTube mantenuta.
+
+### Installazione e aggiornamento
+
+La patch `Ritmora_v0.2.2_patch.zip` richiede un'installazione v0.2.1 funzionante. Effettuare un backup dei file e del database, estrarre nella cartella `C:\xampp\htdocs\ritmora`, sovrascrivere i file della patch conservando configurazioni personali, avviare Apache/MySQL e aprire `http://localhost/ritmora/` con Ctrl+F5. Nessuna ulteriore migrazione per v0.2.2.
+
+Per aggiornare da v0.1.6 applicare prima v0.2 Beta e `AGGIORNA_DATABASE_02.bat`, poi v0.2.1 e `AGGIORNA_DATABASE_021.bat`. Per una nuova installazione serve prima un pacchetto completo compatibile. Le patch non sono autonome. Non pubblicare `music-config.local.php`, credenziali, inviti o dati reali.
+
+### Stato e prossimi obiettivi
+
+- [x] Avvio locale e ricerca YouTube confermati dall'utente.
+- [x] Player persistente e coda confermati dall'utente.
+- [x] Correzioni a playlist e gruppi: riscontro positivo dell'utente dopo v0.2.1.
+- [x] Player compatto, ricerca unificata e libreria automatica implementati; v0.2.2 approvata dall'utente.
+- [ ] Collaudo specifico su smartphone, rimandato.
+- [ ] Test sistematici di permessi, scadenza e riutilizzo inviti, privacy e regressioni MySQL.
+- [ ] Verifica di tutte le emittenti e dei video incorporabili.
+- [ ] Completare il modello ER: attributi profilo, discografie e separazione fra classi; migliorare correzione dei metadati.
+- [ ] Definire statistiche degli ascolti esterni nel rispetto dei consensi e delle condizioni API; gli ascolti YouTube e radio non contribuiscono attualmente alle statistiche personali.
+- [ ] Verificare termini, licenze e aggiornamento periodico dei metadati API prima della pubblicazione online.
+
+I controlli sintattici PHP/JavaScript e di integrità degli ZIP sono riportati nelle conversazioni di sviluppo; non costituiscono un collaudo indipendente completo. Consultare [CHANGELOG.md](CHANGELOG.md), [release](https://github.com/SirConcilio/listen-me/releases) e [checklist](https://github.com/SirConcilio/listen-me/issues/1).
+
+---
+
+## Documentazione storica (v0.1.6 e precedenti)
+
+## v0.1.6 – Music & Radio Update
 
 Stato al 28 novembre 2026: l'utente ha confermato il funzionamento della ricerca YouTube e l'installazione dell'aggiornamento HLS. Il pacchetto v0.1.6 è una patch per l'installazione esistente, non una nuova installazione autonoma. La pubblicazione dell'asset nella release GitHub non è stata verificata.
 
