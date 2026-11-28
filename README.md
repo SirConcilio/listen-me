@@ -1,6 +1,50 @@
-# Listen Me
+# Ritmora (Listen Me)
 
-Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB, con amministrazione tramite phpMyAdmin. Riunisce scoperta musicale, playlist e interazione tra amici.
+Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB con XAMPP e phpMyAdmin. Il nome Ritmora è provvisorio; il repository conserva il nome listen-me.
+
+## Versione corrente: v0.1.6 – Music & Radio Update
+
+Stato al 28 novembre 2026: l'utente ha confermato il funzionamento della ricerca YouTube e l'installazione dell'aggiornamento HLS. Il pacchetto v0.1.6 è una patch per l'installazione esistente, non una nuova installazione autonoma. La pubblicazione dell'asset nella release GitHub non è stata verificata.
+
+- Ricerca di brani reali tramite YouTube Data API v3 e player ufficiale incorporato.
+- Selezione di 14 radio italiane e internazionali prevista dall'aggiornamento, tra cui Radio DEEJAY, Radio 105, RTL 102.5, RDS e stazioni pop, K-Pop e J-Pop.
+- Supporto HLS.js con caricamento automatico della libreria, gestione degli errori e correzione delle restrizioni di connessione. La riproduzione può dipendere da CORS, disponibilità e restrizioni geografiche.
+- Restyling dell'interfaccia, miglioramenti di sicurezza e privacy, classifiche separate per preferenze e voti.
+- La patch preserva il database e la configurazione API esistenti.
+
+### Installazione della patch
+
+1. Eseguire il backup della cartella e del database.
+2. Applicare `Ritmora_v0.1.6_HLS_patch.zip` alla cartella esistente `C:\xampp\htdocs\ritmora`, conservando configurazioni personalizzate.
+3. Avviare Apache e MySQL, aprire `http://localhost/ritmora/?page=radio` e aggiornare con Ctrl+F5.
+4. Non reimportare il database se l'installazione precedente funziona.
+
+Per una nuova installazione occorre prima un pacchetto completo (v0.1.3 o successivo), con configurazione e schema SQL. Non pubblicare `music-config.local.php`, chiavi API o altre credenziali.
+
+### Collaudo v0.1.6
+
+- [x] Avvio del sito su XAMPP (confermato dall'utente nella fase precedente).
+- [x] Ricerca YouTube funzionante (confermata dall'utente).
+- [x] Installazione della patch HLS (utente riferisce esito positivo).
+- [ ] Verifica audio di ogni emittente e dei video incorporabili.
+- [ ] Test completo di login, playlist, gruppi, privacy, statistiche e MySQL.
+- [ ] Test su smartphone.
+- [ ] Verifica di conformità al modello ER scolastico.
+
+### Roadmap v0.2
+
+- Player persistente durante la navigazione e coda musicale.
+- Preferenze per artisti, album e generi; completamento del modello ER.
+- Community della classe e ruolo professore, senza accesso ai contenuti privati non condivisi.
+- Miglioramento delle playlist, commenti, reazioni e classifiche distinte.
+- Consenso per le statistiche di ascolto; non contare riproduzioni esterne non confermate.
+- Verificare termini delle API e licenze prima di memorizzare dati esterni.
+
+Riferimenti: [release GitHub](https://github.com/SirConcilio/listen-me/releases), [changelog](CHANGELOG.md), [HLS.js](https://github.com/video-dev/hls.js), [YouTube Data API](https://developers.google.com/youtube/v3).
+
+---
+
+## Documentazione storica (v0.1.2)
 
 ## v0.1.2 Music & Radio Update
 
