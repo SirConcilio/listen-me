@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.2.2 — Compact Player & Quick Search (28 novembre 2026)
+
+- Player compatto ed espandibile senza ricreare l'istanza di riproduzione; video YouTube mantenuto visibile e barra radio/audio ridotta.
+- Ricerca unificata tra YouTube e libreria interna.
+- Salvataggio in libreria con un clic o automatico all'aggiunta a preferiti e playlist, recupero dei metadati disponibili e controllo dei duplicati per video.
+- Genere mancante indicato come da classificare; nome del canale distinto da artista verificato.
+- Patch `Ritmora_v0.2.2_patch.zip` per v0.2.1, senza ulteriore migrazione o riconfigurazione API.
+- Riscontro positivo generale dell'utente; test mobile rimandato e collaudo sistematico ancora aperto. Pubblicazione della release a cura del proprietario.
+
+## v0.2.1 — School & Player Update
+
+- Corretto il gestore JavaScript dei moduli, incluso l'invio per creazione di playlist e gruppi. Riscontro positivo dell'utente.
+- Registrazione professori tramite invito monouso associato all'email, con scadenza di 24 ore e codice non conservato in chiaro; generazione locale tramite `CREA_INVITO_PROFESSORE.bat`.
+- Restyling player e guida al catalogo, mantenendo riproduzione persistente e coda.
+- Migrazione additiva tramite `AGGIORNA_DATABASE_021.bat`.
+
+## v0.2 Beta — Social & Persistent Player Update
+
+- Navigazione interna con player persistente, coda e riproduzione playlist; player e coda confermati funzionanti dall'utente.
+- Preferenze per artisti, album e generi, catalogo avanzato, community e classifiche distinte.
+- Ruolo professore in sola lettura per dati condivisi e aggregati; miglioramenti a privacy e consenso.
+- Migrazione additiva tramite `AGGIORNA_DATABASE_02.bat`.
+- Modello ER ancora parziale; ascolti YouTube e radio non conteggiati nelle statistiche personali.
+
 ## v0.1.6 – Music & Radio Update (28 novembre 2026)
 
 - Integrato HLS.js con caricamento automatico e gestione degli errori; aggiornate le regole di connessione per gli stream.
