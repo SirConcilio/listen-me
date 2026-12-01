@@ -39,6 +39,12 @@ flowchart TD
 
 Piattaforma musicale social per un progetto scolastico, sviluppata in PHP, JavaScript e MySQL/MariaDB con XAMPP e phpMyAdmin. Il repository conserva il nome listen-me.
 
+## Progettazione scolastica del database
+
+Appunti e specifica didattica del 1 dicembre 2026: [modello concettuale E/R, schema logico e guida SQL](docs/progettazione-scolastica/README.md) · [script SQL con dati fittizi e query](docs/progettazione-scolastica/schema-e-query.sql).
+
+Obiettivo: analizzare le preferenze musicali degli studenti e della scuola; nel modello proposto ogni utente può possedere al massimo una playlist. Questa documentazione non modifica la release v0.2.2 né il suo database operativo.
+
 ## Versione corrente: v0.2.2 — Social, Compact Player & Quick Search
 
 Aggiornamento del 28 novembre 2026. L'utente ha confermato il funzionamento del player persistente e della coda in v0.2, ha riferito esito positivo delle correzioni v0.2.1 e ha approvato la v0.2.2. Il collaudo su smartphone è rimandato. La [release v0.2.2](https://github.com/SirConcilio/listen-me/releases/tag/v0.2.2) è pubblicata con il pacchetto `Ritmora_v0.2.2_patch.zip`.
