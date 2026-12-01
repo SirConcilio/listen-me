@@ -92,7 +92,9 @@ Lo [script SQL didattico](schema-e-query.sql) contiene tipi, vincoli e dati fitt
 
 Sintassi: `SELECT attributi FROM tabella WHERE condizione;`. Gli operatori sono =, <>, >, <, >=, <=. In SQL standard <> significa diverso (MySQL/MariaDB accettano anche !=). Le stringhe vanno tra apici singoli. Non omettere WHERE in UPDATE/DELETE salvo intenzione esplicita di modificare tutte le righe. Le query SELECT producono risultati tabellari senza creare automaticamente nuove tabelle.
 
-### Esercizi dagli appunti
+### Esercizi SQL generali (esempi didattici, non requisiti applicativi)
+
+Le interrogazioni illustrano come recuperare informazioni su qualsiasi utente e playlist. I nomi, le età e le classi usati nei filtri sono valori di esempio sostituibili; nessun nome specifico costituisce una funzione o un requisito del software.
 
 ```sql
 -- Utenti con più di 14 anni (14 escluso)
@@ -114,33 +116,52 @@ SELECT DISTINCT classe FROM utenti
 WHERE eta >= 18 AND classe <> '5I';
 -- Equivalente: WHERE eta >= 18 AND NOT (classe = '5I');
 
--- Quanti utenti di nome Mario possiedono una playlist?
-SELECT COUNT(*) AS totale_mario
-FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
-WHERE u.nome = 'Mario';
+-- Conteggio generale degli utenti con una playlist
+SELECT COUNT(*) AS totale_utenti_con_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente;
 
--- Nome utente e nome playlist (anche cognome e ID per distinguere omonimi)
+-- Elenco degli utenti e delle rispettive playlist
 SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
-FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
-WHERE u.nome = 'Mario';
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente;
 
 -- Forma classica con virgola, equivalente al JOIN interno
 SELECT utenti.nome, playlist.nome AS nome_playlist
 FROM utenti, playlist
-WHERE utenti.nome = 'Mario'
-  AND utenti.id_utente = playlist.fk_id_utente;
+WHERE utenti.id_utente = playlist.fk_id_utente;
 
--- Brani delle playlist di tutti i Mario
-SELECT u.id_utente, u.nome, p.nome AS nome_playlist, b.id_brano, b.titolo
+-- Tutti gli utenti, compresi quelli senza playlist
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
+FROM utenti u LEFT JOIN playlist p ON p.fk_id_utente = u.id_utente;
+
+-- Tutti i brani delle playlist, con i rispettivi proprietari
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist,
+       b.id_brano, b.titolo, b.genere
 FROM utenti u
 JOIN playlist p ON p.fk_id_utente = u.id_utente
 JOIN playlist_brani pb ON pb.fk_id_playlist = p.id_playlist
 JOIN brani b ON b.id_brano = pb.fk_id_brano
-WHERE u.nome = 'Mario';
--- Per uno specifico Mario usare anche AND u.id_utente = identificativo.
+ORDER BY u.id_utente, b.id_brano;
+
+-- Esempio di filtro modificabile (solo laboratorio phpMyAdmin)
+SET @nome_ricercato = 'Mario';
+SELECT COUNT(*) AS totale_utenti_con_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
+WHERE u.nome = @nome_ricercato;
+
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
+WHERE u.nome = @nome_ricercato;
+
+-- Per cercare un singolo utente usare il suo ID univoco
+SET @id_ricercato = 1;
+SELECT p.nome AS nome_playlist, b.id_brano, b.titolo, b.genere
+FROM playlist p
+JOIN playlist_brani pb ON pb.fk_id_playlist = p.id_playlist
+JOIN brani b ON b.id_brano = pb.fk_id_brano
+WHERE p.fk_id_utente = @id_ricercato;
 ```
 
-Nella condizione originale mancava il confronto fra PK dell'utente e FK della playlist: scrivere soltanto playlist.fk_id_utente non collega le tabelle e può produrre risultati errati. INNER JOIN esclude gli utenti senza playlist; LEFT JOIN li includerebbe.
+Per collegare correttamente le tabelle occorre confrontare la PK dell'utente con la FK della playlist. INNER JOIN esclude gli utenti senza playlist; LEFT JOIN li include. Il filtro per nome può restituire più omonimi; l'ID identifica una singola persona. In PHP i valori dei filtri devono essere passati tramite parametri PDO (ad esempio WHERE u.id_utente = :id_utente), non concatenati al testo SQL. Gli esercizi non implicano che il software debba rendere pubbliche playlist o dati personali: valgono i permessi e la visibilità definiti per l'app.
 
 ## 6. Statistiche scolastiche
 
