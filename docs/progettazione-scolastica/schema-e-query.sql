@@ -109,7 +109,7 @@ INSERT INTO recensioni (fk_id_utente,fk_id_brano,voto) VALUES (1,1,5),(2,1,4),(3
 INSERT INTO ascolti (fk_id_utente,fk_id_brano,secondi_ascoltati) VALUES (1,1,180),(1,1,120),(2,3,160),(3,2,210);
 COMMIT;
 
--- ESERCIZI SQL
+-- ESERCIZI SQL GENERALI: filtri di esempio, non requisiti applicativi
 SHOW TABLES;
 DESCRIBE utenti;
 
@@ -127,33 +127,52 @@ SELECT nome,cognome,eta,classe FROM utenti WHERE eta = 14 AND classe = '5I';
 SELECT DISTINCT classe FROM utenti WHERE eta >= 18 AND classe <> '5I';
 SELECT DISTINCT classe FROM utenti WHERE eta >= 18 AND NOT (classe = '5I');
 
--- Quanti Mario hanno una playlist? Risultato atteso: 2, non 3.
-SELECT COUNT(*) AS totale_mario
-FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
-WHERE u.nome = 'Mario';
+-- Conteggio generale degli utenti con una playlist
+SELECT COUNT(*) AS totale_utenti_con_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente;
 
-SELECT u.id_utente,u.nome,u.cognome,p.nome AS nome_playlist
-FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
-WHERE u.nome = 'Mario';
+-- Elenco degli utenti e delle rispettive playlist
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente;
 
--- Forma classica, come negli appunti.
-SELECT utenti.nome,playlist.nome AS nome_playlist
-FROM utenti,playlist
-WHERE utenti.nome='Mario' AND utenti.id_utente=playlist.fk_id_utente;
+-- Forma classica con virgola, equivalente al JOIN interno
+SELECT utenti.nome, playlist.nome AS nome_playlist
+FROM utenti, playlist
+WHERE utenti.id_utente = playlist.fk_id_utente;
 
--- Tutti gli utenti, anche senza playlist.
-SELECT u.id_utente,u.nome,u.cognome,p.nome AS nome_playlist
-FROM utenti u LEFT JOIN playlist p ON p.fk_id_utente=u.id_utente;
+-- Tutti gli utenti, compresi quelli senza playlist
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
+FROM utenti u LEFT JOIN playlist p ON p.fk_id_utente = u.id_utente;
 
--- Brani dei Mario: quattro righe attese.
-SELECT u.id_utente,u.nome,p.nome AS nome_playlist,b.id_brano,b.titolo,b.genere
+-- Tutti i brani delle playlist, con i rispettivi proprietari
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist,
+       b.id_brano, b.titolo, b.genere
 FROM utenti u
-JOIN playlist p ON p.fk_id_utente=u.id_utente
-JOIN playlist_brani pb ON pb.fk_id_playlist=p.id_playlist
-JOIN brani b ON b.id_brano=pb.fk_id_brano
-WHERE u.nome='Mario'
-ORDER BY u.id_utente,b.id_brano;
--- Aggiungere AND u.id_utente=1 prima di ORDER BY per distinguere l'omonimo.
+JOIN playlist p ON p.fk_id_utente = u.id_utente
+JOIN playlist_brani pb ON pb.fk_id_playlist = p.id_playlist
+JOIN brani b ON b.id_brano = pb.fk_id_brano
+ORDER BY u.id_utente, b.id_brano;
+
+-- Esempio di filtro modificabile (solo laboratorio phpMyAdmin)
+SET @nome_ricercato = 'Mario';
+SELECT COUNT(*) AS totale_utenti_con_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
+WHERE u.nome = @nome_ricercato;
+
+SELECT u.id_utente, u.nome, u.cognome, p.nome AS nome_playlist
+FROM utenti u JOIN playlist p ON u.id_utente = p.fk_id_utente
+WHERE u.nome = @nome_ricercato;
+
+-- Per cercare un singolo utente usare il suo ID univoco
+SET @id_ricercato = 1;
+SELECT p.nome AS nome_playlist, b.id_brano, b.titolo, b.genere
+FROM playlist p
+JOIN playlist_brani pb ON pb.fk_id_playlist = p.id_playlist
+JOIN brani b ON b.id_brano = pb.fk_id_brano
+WHERE p.fk_id_utente = @id_ricercato;
+
+-- Risultati attesi sui dati fittizi: 4 utenti con playlist, 6 righe brano-playlist;
+-- il filtro di esempio per nome trova 2 proprietari, l'ID 1 trova 2 brani.
 
 -- Artisti di ciascun brano.
 SELECT b.id_brano,b.titolo,a.nome AS artista
