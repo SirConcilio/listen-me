@@ -8,6 +8,10 @@ La versione scolastica di Listen Me si chiama **Astrobeat**. L’applicazione PH
 
 Il catalogo comprende quattro tracce dimostrative originali riproducibili. Ogni studente può avere una playlist e un voto per brano. Le preferenze di scuola e classe contano gli studenti distinti per genere, con almeno tre studenti per risultato. Il backend è stato collaudato con PHP 8.4 e MariaDB 11.8. L’installazione su Windows e la verifica su smartphone fisico restano da completare.
 
+## Sviluppo collaborativo — requisiti Astrobeat
+
+Per studenti, collaboratori e docente: [requisiti funzionali, modello dati, criteri di verifica e divisione del lavoro](docs/requisiti-collaborativi-astrobeat.md). Aggiornamento del 3 dicembre 2026: accesso Google scolastico (@forapps), URL YouTube, feed RSS, collegamenti musica–materie e contributi al catalogo. Sono requisiti da implementare o integrare, non una dichiarazione di funzionalità già disponibili.
+
 ## Ritmora · release precedenti
 
 <p align="center">
