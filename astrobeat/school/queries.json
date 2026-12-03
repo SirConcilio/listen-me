@@ -1,0 +1,9 @@
+{
+ "class":"SELECT classe FROM student_profiles WHERE user_id=?",
+ "playlist":"SELECT name FROM playlists WHERE user_id=?",
+ "catalog":"SELECT t.id,t.title,t.genre,t.seconds,t.file, a.name AS artist, CASE WHEN p.track_id IS NULL THEN 0 ELSE 1 END AS saved, r.stars FROM tracks t JOIN track_artists ta ON ta.track_id=t.id JOIN artists a ON a.id=ta.artist_id LEFT JOIN playlist_tracks p ON p.track_id=t.id AND p.user_id=? LEFT JOIN reviews r ON r.track_id=t.id AND r.user_id=? ORDER BY t.id,a.id",
+ "schoolStats":"SELECT t.genre,COUNT(DISTINCT p.user_id) AS students FROM playlist_tracks p JOIN tracks t ON t.id=p.track_id GROUP BY t.genre HAVING COUNT(DISTINCT p.user_id)>=3 ORDER BY students DESC,t.genre",
+ "classStats":"SELECT t.genre,COUNT(DISTINCT p.user_id) AS students FROM playlist_tracks p JOIN tracks t ON t.id=p.track_id JOIN student_profiles s ON s.user_id=p.user_id WHERE s.classe=? GROUP BY t.genre HAVING COUNT(DISTINCT p.user_id)>=3 ORDER BY students DESC,t.genre",
+ "createPlaylist":"INSERT INTO playlists(user_id,name) VALUES(?,?)",
+ "remove":"DELETE FROM playlist_tracks WHERE user_id=? AND track_id=?"
+}
