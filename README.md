@@ -1,5 +1,9 @@
 # Astrobeat · progetto musicale scolastico
 
+## Astrobeat 0.3 · integrazione con Ritmora v0.2.2
+
+Il [software Astrobeat aggiornato](astrobeat-ritmora/README.md) riprende la grafica della base scolastica e include le funzioni della release Ritmora v0.2.2. La [guida XAMPP](astrobeat-ritmora/README.md#installazione-con-xampp) spiega come importare uno schema nuovo o aggiornare il database Ritmora esistente.
+
 La versione scolastica di Listen Me si chiama **Astrobeat**. L’applicazione PHP e MariaDB per XAMPP è in [astrobeat/](astrobeat/README.md). Il [database importabile in phpMyAdmin](astrobeat/database.sql) conserva account, classi dichiarate, playlist, associazioni brano–artista e voti.
 
 Il catalogo comprende quattro tracce dimostrative originali riproducibili. Ogni studente può avere una playlist e un voto per brano. Le preferenze di scuola e classe contano gli studenti distinti per genere, con almeno tre studenti per risultato. Il backend è stato collaudato con PHP 8.4 e MariaDB 11.8. L’installazione su Windows e la verifica su smartphone fisico restano da completare.

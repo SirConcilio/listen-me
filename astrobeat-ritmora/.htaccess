@@ -1,0 +1,23 @@
+<FilesMatch "^(config\.php|bootstrap\.php|security\.php|database\.sql|README\.md|INSTALLAZIONE\.txt|AGGIORNAMENTO_[^/]+\.md)$">
+Require all denied
+</FilesMatch>
+<FilesMatch "^music-config(\..+)?\.php$">
+Require all denied
+</FilesMatch>
+
+<FilesMatch "^(\.gitignore|config\.example\.php)$">
+Require all denied
+</FilesMatch>
+Options -Indexes
+
+<FilesMatch "^(migrazione_02\.sql|migrate-02\.php|AGGIORNA_DATABASE_02\.bat|LEGGIMI_0\.2\.txt|catalogo-02\.php)$">
+Require all denied
+</FilesMatch>
+
+<FilesMatch "^(migrazione_021\.sql|migrate-021\.php|genera-invito-professore\.php|teacher-invites\.php|AGGIORNA_DATABASE_021\.bat|CREA_INVITO_PROFESSORE\.bat|LEGGIMI_0\.2\.1\.txt)$">
+Require all denied
+</FilesMatch>
+
+<FilesMatch "^(migrazione_astrobeat\.sql|installa_astrobeat\.sql|demo_astrobeat\.sql|scuola-astrobeat\.php)$">
+Require all denied
+</FilesMatch>
