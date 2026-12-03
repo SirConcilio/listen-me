@@ -2,6 +2,10 @@
 
 Applicazione web per PC e telefono in PHP, JavaScript e MariaDB. Gli studenti possono ascoltare quattro brani dimostrativi originali, creare una playlist personale, votare i brani da una a cinque stelle e consultare le preferenze aggregate. Il catalogo iniziale funziona anche senza chiavi API o una connessione a servizi musicali.
 
+## Aggiornamento grafico · Lunar
+
+Logo SVG a luna crescente, marchio più grande, stelle scintillanti e meteore in CSS. Meno meteore su telefono e supporto a movimento ridotto. Nessuna modifica al backend o al database; nessuna release pubblicata. Il restyling è adattato alla base presente in questo repository, distinta dalla versione compatta dello ZIP.
+
 ## Installazione su XAMPP
 
 1. Copia la cartella `astrobeat` in `C:\xampp\htdocs` e avvia Apache e MySQL.
