@@ -1,5 +1,7 @@
 # Astrobeat · progetto musicale scolastico
 
+**Ultima release Astrobeat:** [0.3.1 Lunar](https://github.com/SirConcilio/listen-me/releases/tag/Astrobeat_v0.3.1), versione di test dell’interfaccia. La patch Ritmora v0.2.2 resta nella sezione delle release precedenti. Lo sviluppo dei requisiti scolastici è tracciato nella [issue #2](https://github.com/SirConcilio/listen-me/issues/2).
+
 ## Astrobeat 0.3 · integrazione con Ritmora v0.2.2
 
 Il [software Astrobeat aggiornato](astrobeat-ritmora/README.md) riprende la grafica della base scolastica e include le funzioni della release Ritmora v0.2.2. La [guida XAMPP](astrobeat-ritmora/README.md#installazione-con-xampp) spiega come importare uno schema nuovo o aggiornare il database Ritmora esistente.
